@@ -1,0 +1,138 @@
+# Tech Articles NLP Analysis  
+**Thematic and Semantic Analysis of AI and Its Impact on Employment**
+
+## 📌 Project Overview
+This project presents a **thematic and semantic analysis** of technological articles focusing on **Artificial Intelligence (AI) and its impact on the job market**.  
+It applies Natural Language Processing (NLP) techniques to extract key themes, identify semantic relationships, and group articles according to their content.
+
+The project was developed as part of the **Exploration et Analyse de Données (EAD)** course at the **Faculty of Sciences of Bizerte**.
+
+---
+
+## 🎯 Objectives
+- Analyze a corpus of technological articles related to AI and employment
+- Identify dominant themes using statistical and semantic NLP methods
+- Explore semantic relationships between words
+- Visualize semantic structures in a low-dimensional space
+
+---
+
+## 📂 Corpus Description
+| Characteristic | Value |
+|----------------|------|
+| Number of articles | 8 |
+| Sources | IBM, Nexford, Innopharm |
+| Language | English |
+| Word2Vec vocabulary size | 1043 words |
+
+The articles address AI adoption, generative AI technologies, workforce transformation, and skills evolution.
+
+---
+
+## 🧠 Methodology
+
+### 1️⃣ Text Preprocessing (SpaCy)
+Applied steps:
+- Lowercasing
+- Tokenization
+- Removal of punctuation, numbers, and stopwords
+- Lemmatization
+
+**Why SpaCy?**  
+SpaCy provides accurate tokenization and lemmatization for English while preserving semantic meaning.
+
+---
+
+### 2️⃣ TF-IDF Analysis
+- Unigrams and bigrams
+- Parameters:
+  - `max_features = 1000`
+  - `min_df = 2`
+  - `max_df = 0.95`
+  - `ngram_range = (1,2)`
+
+**Goal:** Identify the most discriminative keywords for each document and across the corpus.
+
+---
+
+### 3️⃣ Document Clustering (K-Means)
+- Number of clusters: **k = 3**
+- Purpose: Group articles into coherent thematic categories
+
+**Identified Clusters:**
+- **Cluster 0:** Skills and training
+- **Cluster 1:** Generative AI technologies
+- **Cluster 2:** Impact of AI on employment
+
+---
+
+### 4️⃣ Semantic Modeling (Word2Vec – Skip-gram)
+Model configuration:
+- Vector size: 100
+- Window: 5
+- Min count: 2
+- Epochs: 10
+
+**Objective:** Learn semantic word representations based on context.
+
+Examples:
+- *job* → new, change, replace, market
+- *automation* → autonomous, strategic, manual
+
+---
+
+### 5️⃣ Visualization (t-SNE)
+- Dimensionality reduction of word embeddings
+- 2D visualization of semantic relationships
+- Semantically similar words appear close on the map
+
+---
+
+## 📊 Key Results
+
+### 🔑 Top TF-IDF Keywords
+- job
+- skill
+- model
+- employee
+- generative
+- organization
+
+These keywords highlight:
+- Employment and skills transformation
+- Importance of generative AI technologies
+- Organizational and human aspects of AI adoption
+
+---
+
+## 🏁 Conclusion
+- Three major themes were identified: **skills & training**, **generative AI technologies**, and **employment impact**
+- TF-IDF and K-Means results are coherent and mutually reinforcing
+- Word2Vec successfully captured meaningful semantic relationships
+- t-SNE visualization confirmed the learned semantic structure
+
+---
+
+## 🛠️ Tools & Technologies
+- Python
+- SpaCy
+- Scikit-learn
+- Gensim
+- Matplotlib / Seaborn
+- Jupyter Notebook
+
+---
+
+## 📁 Repository Content
+- `AI_Jobs_Text_Analysis.ipynb` – Complete, commented notebook
+- `EAD_Project.pdf` – Detailed academic report
+- `README.md` – Project description
+
+---
+
+## 👤 Author
+**Ahmed Bouzid**  
+CI3 – Exploration et Analyse de Données  
+Faculty of Sciences of Bizerte  
+
+📅 December 2025
